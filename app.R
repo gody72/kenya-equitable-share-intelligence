@@ -376,7 +376,7 @@ ui <- page_navbar(
     ),
     card(
       full_screen = TRUE,
-      card_header("Regional-Level Raw Allocation Comparison (KSh Billions) — All 8 Regions"),
+      card_header("Regional-Level Raw Allocation Comparison (KSh Billions)"),
       plotlyOutput("plot_regional_raw_lines", height = "460px")
     )
     )
@@ -390,7 +390,7 @@ ui <- page_navbar(
       col_widths = c(6, 6),
       card(
         full_screen = TRUE,
-        card_header("Actuarial Equity Quadrant: Per Capita (2019 Census) vs. CAGR"),
+        card_header("Equity Quadrant: Per Capita (2019 Census) vs. CAGR"),
         plotlyOutput("plot_equity_quadrant", height = "540px")
       ),
       card(
@@ -512,11 +512,11 @@ server <- function(input, output, session) {
   output$callout_geofacet <- renderUI({
     if (input$audience_mode == "plain") {
       div(class = "ke-takeaway",
-          strong("Plain-English Takeaway: "),
+          strong("Key Takeaway: "),
           "The chart on the left compares raw shilling budgets (in KSh Billions) for your chosen counties, while the chart on the right shows all 8 regions together in raw KSh Billions so you can see how regional totals stack up.")
     } else {
       div(class = "ke-takeaway",
-          strong("Actuarial & Technical Note: "),
+          strong("Technical Note: "),
           "Both charts plot nominal disbursements in KSh Billions across the selected fiscal-year window; the regional panel aggregates all constituent counties across all 8 former provinces without region-filter exclusion.")
     }
   })
@@ -524,11 +524,11 @@ server <- function(input, output, session) {
   output$callout_equity <- renderUI({
     if (input$audience_mode == "plain") {
       div(class = "ke-takeaway",
-          strong("Plain-English Takeaway: "),
+          strong("Key Takeaway: "),
           "Populous regions like Nairobi and Central receive large total budgets but fewer shillings per resident, whereas frontier regions like North Eastern receive higher per-person allocations to close infrastructure gaps.")
     } else {
       div(class = "ke-takeaway",
-          strong("Actuarial & Technical Note: "),
+          strong("Technical Note: "),
           "Per-capita metrics divide mean annual KSh disbursements by 2019 KNBS Census counts; Marimekko rectangle areas equal total regional funding (Pop Share × Per Capita).")
     }
   })
@@ -536,11 +536,11 @@ server <- function(input, output, session) {
   output$callout_flows <- renderUI({
     if (input$audience_mode == "plain") {
       div(class = "ke-takeaway",
-          strong("Plain-English Takeaway: "),
+          strong("Key Takeaway: "),
           "The flow diagram traces how total shillings divide across economic blocs and funding tiers, while the dumbbell chart ranks counties by how many billions their annual budget grew from start to end.")
     } else {
       div(class = "ke-takeaway",
-          strong("Actuarial & Technical Note: "),
+          strong("Technical Note: "),
           "Both charts express cumulative and annual disbursements on a harmonized KSh Billions scale, ranking counties by absolute net expansion (End − Start).")
     }
   })
@@ -739,7 +739,7 @@ server <- function(input, output, session) {
       )
   })
 
-  # ---- 5. Actuarial Equity Quadrant ----
+  # ---- 5. Equity Quadrant ----
   output$plot_equity_quadrant <- renderPlotly({
     eq_df <- county_summary_df()
     req(nrow(eq_df) > 0)
@@ -824,7 +824,7 @@ server <- function(input, output, session) {
       scale_fill_manual(values = province_colors, guide = "none") +
       scale_x_continuous(breaks = m_df$xmid, labels = paste0(m_df$province, "\n(", sprintf("%.1f%%", m_df$pop_share_pct), ")"), expand = c(0.01, 0.01)) +
       scale_y_continuous(labels = function(x) paste0("KSh ", comma(x))) +
-      labs(x = "Region / Former Province (2019 Population Share %)", y = "Avg Annual Per Capita (KSh)") +
+      labs(x = "Region Population Share %", y = "Avg Annual Per Capita (KSh)") +
       theme_minimal(base_size = 10) +
       theme(panel.grid.major.x = element_blank(), axis.text.x = element_text(angle = 25, hjust = 1, size = 8.5, face = "bold"))
 
@@ -912,3 +912,9 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui = ui, server = server)
+
+rsconnect::setAccountInfo(name='gody-wambete',
+			  token='D535B927BE725D91EDAF11B91EC56F01',
+			  secret='+Bw1mWpZx6JxaqjMjD+C9QVM5cwLh0/u5+GfLb+c')
+
+rsconnect::deployApp()
