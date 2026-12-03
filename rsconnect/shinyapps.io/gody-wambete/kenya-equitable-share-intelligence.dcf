@@ -5,6 +5,6 @@ account: gody-wambete
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 18577185
-bundleId: 12899017
+bundleId: 12899054
 url: https://gody-wambete.shinyapps.io/kenya-equitable-share-intelligence/
 version: 1
